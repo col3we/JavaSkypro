@@ -1,89 +1,43 @@
-public class Main {
+class Main {
     public static void main(String[] args) {
-        int firstFriday = 4;
-        for (int day = 1; day <= 31; day++) {
-            if ((day - firstFriday) % 7 == 0 && day >= firstFriday) {
-                System.out.println("Сегодня пятница, " + day + "-е число. Необходимо подготовить отчет");
+        int [] integer = new int []{1, 2, 3};
+        double [] double1 = new double []{1.57, 7.654, 9.986};
+        short [] short1 = new short []{4, 5, 6};
+
+        for (int j : integer) {
+            System.out.print(j + ", ");
+        }
+        for (double v : double1) {
+            System.out.print(v + ", ");
+        }
+        for (int i = 0; i < short1.length; i++) {
+            if (i + 1 != short1.length) {
+                System.out.print(short1[i] + ", ");
+            } else {
+                System.out.println(short1[i]);
             }
         }
 
-
-        int distance = 0;
-        do {
-            System.out.println("Держитесь! Осталось " + (42195 - distance) + " метров");
-            distance += 500;
-        } while (distance < 42195);
-
-
-        for (int dist = 0; dist < 42195; dist += 500) {
-            System.out.println("Держитесь! Осталось " + (42195 - dist) + " метров");
+        for (int i = short1.length - 1; i >= 0; i--) {
+            System.out.print(short1[i] + ", ");
         }
-
-
-        int day = 1;
-        int budget = 1000;
-        int money = budget;
-        int daysCountWhile = 0;
-        while (money > 0) {
-            if (day % 5 == 0) {
-                day++;
-                continue;
-            }
-            money -= 100;
-            if (money >= 0) {
-                daysCountWhile = day;
-            }
-            day++;
+        for (int i = double1.length - 1; i >= 0; i--) {
+            System.out.print(double1[i] + ", ");
         }
-        System.out.println("Количество дней парковки (while): " + daysCountWhile);
-
-        int moneyFor = budget;
-        int daysCountFor = 0;
-        for (int i = 1; moneyFor > 0; i++) {
-            if (i % 5 == 0) {
-                continue;
-            }
-            moneyFor -= 100;
-            if (moneyFor >= 0) {
-                daysCountFor = i;
+        for (int i = integer.length - 1; i >= 0; i--) {
+            System.out.print(integer[i]);
+            if (i > 0) {
+                System.out.print(", ");
             }
         }
-        System.out.println("Количество дней парковки (for): " + daysCountFor);
+        System.out.println();
 
-
-        int month = 0;
-        double total = 0;
-        while (true) {
-            month++;
-            total += 15000;
-            if (month % 6 == 0) {
-                total += total * 0.07;
-            }
-            System.out.printf("Месяц %d, сумма накоплений %.2f\n", month, total);
-            if (total >= 12000000) {
-                break;
+        for (int j : integer) {
+            if (j % 2 != 0) {
+                System.out.print((j + 1));
+            } else {
+                System.out.print(j);
             }
         }
-
-
-        int charge = 20;
-        int minute = 0;
-        int overheats = 0;
-        while (charge < 100 && overheats <= 3) {
-            minute++;
-            if (minute % 10 == 0) {
-                overheats++;
-                System.out.println("Перегрев! Зарядка прервана на 2 минуты.");
-                if (overheats > 3) {
-                    System.out.println("Зарядка прекращена. Текущий заряд: " + charge + "%");
-                    break;
-                }
-                minute += 2;
-                continue;
-            }
-            charge += 2;
-            if (charge > 100) charge = 100;
-        }
-        System.out.println("Время зарядки составило " + minute + " минут");
     }
 }
