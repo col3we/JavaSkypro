@@ -1,87 +1,89 @@
-class Main {
+public class Main {
     public static void main(String[] args) {
-        int savings = 0;
-        int months = 0;
-        while (savings < 2_459_000) {
-            savings += 15_000;
-            months++;
-            System.out.println("Месяц " + months + ", сумма накоплений равна " + savings + " рублей");
-        }
-
-        int firstTen = 0;
-        int secondTen = 11;
-
-        while (firstTen < 10) {
-            firstTen++;
-            System.out.print(firstTen + " ");
-        }
-        System.out.println("");
-        while (secondTen > 1) {
-            secondTen--;
-            System.out.print(secondTen + " ");
-        }
-        System.out.println("");
-
-        int populationOfTheCityY = 12_000_000;
-        int birthRate = (populationOfTheCityY / 1000) * 17;
-        int diesRate = (populationOfTheCityY / 1000) * 8;
-        int year = 2015;
-        int newPopulation = populationOfTheCityY;
-
-        while (year < 2025) {
-            year++;
-            newPopulation = newPopulation + (birthRate - diesRate);
-            System.out.println("Год " + year + ", численность населения составляет " + newPopulation);
-        }
-
-        double contribution1 = 15_000;
-        int monthsNeed1 = 0;
-
-        while (contribution1 < 12_000_000) {
-            contribution1 *= 1.07;
-            monthsNeed1++;
-            System.out.println("Месяц " + monthsNeed1 + ", сумма накоплений равна " + contribution1 + " рублей");
-        }
-
-        double contribution2 = 15_000;
-        int monthsNeed2 = 0;
-
-        while (contribution2 < 12_000_000) {
-            contribution2 *= 1.07;
-            monthsNeed2++;
-            if (monthsNeed2 % 6 == 0) {
-                System.out.println("Месяц " + monthsNeed2 + ", сумма накоплений равна " + contribution2 + " рублей");
+        int firstFriday = 4;
+        for (int day = 1; day <= 31; day++) {
+            if ((day - firstFriday) % 7 == 0 && day >= firstFriday) {
+                System.out.println("Сегодня пятница, " + day + "-е число. Необходимо подготовить отчет");
             }
         }
 
-        double contribution3 = 15_000;
-        int monthsNeed3 = 0;
 
-        while (monthsNeed3 < 9 * 12) {
-            contribution3 *= 1.07;
-            monthsNeed3++;
-            if (monthsNeed3 % 6 == 0) {
-                System.out.println("Месяц " + monthsNeed3 + ", сумма накоплений равна " + contribution3 + " рублей");
+        int distance = 0;
+        do {
+            System.out.println("Держитесь! Осталось " + (42195 - distance) + " метров");
+            distance += 500;
+        } while (distance < 42195);
+
+
+        for (int dist = 0; dist < 42195; dist += 500) {
+            System.out.println("Держитесь! Осталось " + (42195 - dist) + " метров");
+        }
+
+
+        int day = 1;
+        int budget = 1000;
+        int money = budget;
+        int daysCountWhile = 0;
+        while (money > 0) {
+            if (day % 5 == 0) {
+                day++;
+                continue;
+            }
+            money -= 100;
+            if (money >= 0) {
+                daysCountWhile = day;
+            }
+            day++;
+        }
+        System.out.println("Количество дней парковки (while): " + daysCountWhile);
+
+        int moneyFor = budget;
+        int daysCountFor = 0;
+        for (int i = 1; moneyFor > 0; i++) {
+            if (i % 5 == 0) {
+                continue;
+            }
+            moneyFor -= 100;
+            if (moneyFor >= 0) {
+                daysCountFor = i;
+            }
+        }
+        System.out.println("Количество дней парковки (for): " + daysCountFor);
+
+
+        int month = 0;
+        double total = 0;
+        while (true) {
+            month++;
+            total += 15000;
+            if (month % 6 == 0) {
+                total += total * 0.07;
+            }
+            System.out.printf("Месяц %d, сумма накоплений %.2f\n", month, total);
+            if (total >= 12000000) {
+                break;
             }
         }
 
-        int friday = 4;
 
-        while (friday < 31) {
-            System.out.println("Сегодня пятница, " + friday + "-е число. Необходимо подготовить отчет");
-            friday += 7;
-        }
-
-        // 8 task
-        int twoHundredYearsAgo = year - 200;
-        int yearsPast = 0;
-
-        while (yearsPast < year) {
-            if (yearsPast > twoHundredYearsAgo) {
-                System.out.println(yearsPast);
+        int charge = 20;
+        int minute = 0;
+        int overheats = 0;
+        while (charge < 100 && overheats <= 3) {
+            minute++;
+            if (minute % 10 == 0) {
+                overheats++;
+                System.out.println("Перегрев! Зарядка прервана на 2 минуты.");
+                if (overheats > 3) {
+                    System.out.println("Зарядка прекращена. Текущий заряд: " + charge + "%");
+                    break;
+                }
+                minute += 2;
+                continue;
             }
-            yearsPast += 79;
+            charge += 2;
+            if (charge > 100) charge = 100;
         }
-
+        System.out.println("Время зарядки составило " + minute + " минут");
     }
 }
