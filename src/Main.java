@@ -1,5 +1,6 @@
 public class Main {
     public static void main(String[] args) {
+
         int firstFriday = 4;
         for (int day = 1; day <= 31; day++) {
             if ((day - firstFriday) % 7 == 0 && day >= firstFriday) {
@@ -7,49 +8,46 @@ public class Main {
             }
         }
 
-
         int distance = 0;
         do {
             System.out.println("Держитесь! Осталось " + (42195 - distance) + " метров");
             distance += 500;
         } while (distance < 42195);
 
-
         for (int dist = 0; dist < 42195; dist += 500) {
             System.out.println("Держитесь! Осталось " + (42195 - dist) + " метров");
         }
 
-
-        int day = 1;
         int budget = 1000;
-        int money = budget;
+
+        int dayWhile = 1;
+        int moneyWhile = budget;
         int daysCountWhile = 0;
-        while (money > 0) {
-            if (day % 5 == 0) {
-                day++;
+        while (moneyWhile > 0) {
+            if (dayWhile % 5 == 0) {
+                dayWhile++;
                 continue;
             }
-            money -= 100;
-            if (money >= 0) {
-                daysCountWhile = day;
+            moneyWhile -= 100;
+            if (moneyWhile >= 0) {
+                daysCountWhile = dayWhile;
             }
-            day++;
+            dayWhile++;
         }
         System.out.println("Количество дней парковки (while): " + daysCountWhile);
 
         int moneyFor = budget;
         int daysCountFor = 0;
-        for (int i = 1; moneyFor > 0; i++) {
-            if (i % 5 == 0) {
+        for (int dayFor = 1; moneyFor > 0; dayFor++) {
+            if (dayFor % 5 == 0) {
                 continue;
             }
             moneyFor -= 100;
             if (moneyFor >= 0) {
-                daysCountFor = i;
+                daysCountFor = dayFor;
             }
         }
         System.out.println("Количество дней парковки (for): " + daysCountFor);
-
 
         int month = 0;
         double total = 0;
@@ -65,25 +63,29 @@ public class Main {
             }
         }
 
-
         int charge = 20;
         int minute = 0;
         int overheats = 0;
+
         while (charge < 100 && overheats <= 3) {
             minute++;
+
             if (minute % 10 == 0) {
                 overheats++;
                 System.out.println("Перегрев! Зарядка прервана на 2 минуты.");
+
                 if (overheats > 3) {
                     System.out.println("Зарядка прекращена. Текущий заряд: " + charge + "%");
                     break;
                 }
+
                 minute += 2;
                 continue;
             }
+
             charge += 2;
-            if (charge > 100) charge = 100;
         }
+
         System.out.println("Время зарядки составило " + minute + " минут");
     }
 }
