@@ -1,87 +1,104 @@
-class Main {
+public class Main {
     public static void main(String[] args) {
-        int savings = 0;
-        int months = 0;
-        while (savings < 2_459_000) {
-            savings += 15_000;
-            months++;
-            System.out.println("Месяц " + months + ", сумма накоплений равна " + savings + " рублей");
+
+
+        int firstFriday = 4;
+        for (int day = firstFriday; day <= 31; day += 7) {
+            System.out.println("Сегодня пятница, " + day + "-е число. Необходимо подготовить отчет");
         }
 
-        int firstTen = 0;
-        int secondTen = 11;
 
-        while (firstTen < 10) {
-            firstTen++;
-            System.out.print(firstTen + " ");
-        }
-        System.out.println("");
-        while (secondTen > 1) {
-            secondTen--;
-            System.out.print(secondTen + " ");
-        }
-        System.out.println("");
+        int totalDistance = 42195;
+        int distance = 0;
 
-        int populationOfTheCityY = 12_000_000;
-        int birthRate = (populationOfTheCityY / 1000) * 17;
-        int diesRate = (populationOfTheCityY / 1000) * 8;
-        int year = 2015;
-        int newPopulation = populationOfTheCityY;
+        do {
+            System.out.println("Держитесь! Осталось " + (totalDistance - distance) + " метров");
+            distance += 500;
+        } while (distance < totalDistance);
 
-        while (year < 2025) {
-            year++;
-            newPopulation = newPopulation + (birthRate - diesRate);
-            System.out.println("Год " + year + ", численность населения составляет " + newPopulation);
+
+
+        for (int dist = 0; dist < totalDistance; dist += 500) {
+            System.out.println("Держитесь! Осталось " + (totalDistance - dist) + " метров");
         }
 
-        double contribution1 = 15_000;
-        int monthsNeed1 = 0;
 
-        while (contribution1 < 12_000_000) {
-            contribution1 *= 1.07;
-            monthsNeed1++;
-            System.out.println("Месяц " + monthsNeed1 + ", сумма накоплений равна " + contribution1 + " рублей");
+        int budget = 1000;
+        int dailyCost = 100;
+        int dayWhile = 1;
+        int moneyWhile = budget;
+        int daysCountWhile = 0;
+
+        while (moneyWhile >= dailyCost) {
+            if (dayWhile % 5 != 0) {
+                moneyWhile -= dailyCost;
+                daysCountWhile = dayWhile;
+            }
+            dayWhile++;
         }
 
-        double contribution2 = 15_000;
-        int monthsNeed2 = 0;
+        System.out.println("Количество дней парковки (while): " + daysCountWhile);
 
-        while (contribution2 < 12_000_000) {
-            contribution2 *= 1.07;
-            monthsNeed2++;
-            if (monthsNeed2 % 6 == 0) {
-                System.out.println("Месяц " + monthsNeed2 + ", сумма накоплений равна " + contribution2 + " рублей");
+
+        int moneyFor = budget;
+        int daysCountFor = 0;
+
+        for (int dayFor = 1; moneyFor >= dailyCost; dayFor++) {
+            if (dayFor % 5 != 0) {
+                moneyFor -= dailyCost;
+                daysCountFor = dayFor;
             }
         }
 
-        double contribution3 = 15_000;
-        int monthsNeed3 = 0;
+        System.out.println("Количество дней парковки (for): " + daysCountFor);
 
-        while (monthsNeed3 < 9 * 12) {
-            contribution3 *= 1.07;
-            monthsNeed3++;
-            if (monthsNeed3 % 6 == 0) {
-                System.out.println("Месяц " + monthsNeed3 + ", сумма накоплений равна " + contribution3 + " рублей");
+
+        double targetAmount = 12_000_000;
+        double monthlySavings = 15_000;
+        double totalSavings = 0;
+        int month = 0;
+
+        while (totalSavings < targetAmount) {
+            month++;
+            totalSavings += monthlySavings;
+
+            if (month % 6 == 0) {
+                totalSavings += totalSavings * 0.07;
             }
+
+            System.out.printf("Месяц %d, сумма накоплений %.2f руб.%n", month, totalSavings);
         }
 
-        int friday = 4;
 
-        while (friday < 31) {
-            System.out.println("Сегодня пятница, " + friday + "-е число. Необходимо подготовить отчет");
-            friday += 7;
-        }
 
-        // 8 task
-        int twoHundredYearsAgo = year - 200;
-        int yearsPast = 0;
 
-        while (yearsPast < year) {
-            if (yearsPast > twoHundredYearsAgo) {
-                System.out.println(yearsPast);
+        int charge = 20;
+        int targetCharge = 100;
+        int minute = 0;
+        int overheats = 0;
+        int maxOverheats = 3;
+
+        while (charge < targetCharge && overheats <= maxOverheats) {
+            minute++;
+
+            if (minute % 10 == 0) {
+                overheats++;
+
+                if (overheats > maxOverheats) {
+                    System.out.println("Критический перегрев! Зарядка прекращена.");
+                    break;
+                }
+
+                System.out.println("Перегрев! Охлаждение в течение 2 минут.");
+                minute += 2;
+                continue;
             }
-            yearsPast += 79;
+
+            charge += 2;
+            System.out.println("Прошло " + minute + " минут. Текущий заряд: " + charge + "%");
         }
 
+        System.out.println("Общее время зарядки: " + minute + " минут");
+        System.out.println("Финальный заряд: " + charge + "%");
     }
 }
