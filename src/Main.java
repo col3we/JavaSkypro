@@ -29,8 +29,12 @@ class Main {
 
         char[] reverseName = {'n', 'a', 'v', 'I', ' ', 'v', 'o', 'n', 'a', 'v', 'I'};
 
-        for (int i = reverseName.length - 1; i >= 0; i--) {
-            System.out.print(reverseName[i]);
+        for (int i = 0; i < reverseName.length / 2; i++) {
+            char temp = reverseName[i];
+            reverseName[i] = reverseName[reverseName.length - 1 - i];
+            reverseName[reverseName.length - 1 - i] = temp;
         }
+
+        System.out.println(reverseName);
     }
 }
